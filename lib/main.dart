@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'core/firebase_options.dart';
 import 'core/router.dart';
 import 'features/news/data/local/news_cache.dart';

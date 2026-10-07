@@ -4,7 +4,7 @@ import '../../../core/config.dart';
 import '../model/login_model.dart';
 
 class ApiService {
-  ApiService()
+  ApiService({HttpClientAdapter? adapter})
       : _dio = Dio(
     BaseOptions(
       baseUrl: Config.authBaseUrl,
@@ -15,7 +15,9 @@ class ApiService {
       },
       validateStatus: (status) => status != null && status < 500,
     ),
-  );
+  ) {
+    if (adapter != null) _dio.httpClientAdapter = adapter;
+  }
 
   final Dio _dio;
 
