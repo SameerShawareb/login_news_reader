@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-
 import '../features/auth/pages/home_page.dart';
 import '../features/auth/pages/login_page.dart';
 import '../features/auth/pages/register_page.dart';
