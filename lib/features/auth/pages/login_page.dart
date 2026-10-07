@@ -1,10 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../api/api_service.dart';
-import '../model/login_model.dart';
+import '../services/auth_service.dart';
 import '../services/preferences_service.dart';
-import '../services/token_storage.dart';
 import '../widgets/progress_hud.dart';
 
 class LoginPage extends StatefulWidget {
@@ -18,9 +17,8 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _api = ApiService();
+  final _auth = AuthService();
   final _prefs = PreferencesService();
-  final _tokens = TokenStorage();
 
   bool _remember = false;
   bool _loading = false;
@@ -53,27 +51,41 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  String _messageFor(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'invalid-credential':
+      case 'wrong-password':
+      case 'user-not-found':
+        return 'Wrong email or password';
+      case 'invalid-email':
+        return 'That email address is not valid';
+      case 'user-disabled':
+        return 'This account has been disabled';
+      case 'too-many-requests':
+        return 'Too many attempts, try again later';
+      case 'network-request-failed':
+        return 'Network error, please try again';
+      default:
+        return e.message ?? 'Login failed';
+    }
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
     try {
       final email = _emailController.text.trim();
-      final response = await _api.login(
-        LoginRequestModel(email: email, password: _passwordController.text),
-      );
-      if (response.token.isNotEmpty) {
-        await _tokens.save(response.token);
-        if (_remember) {
-          await _prefs.saveEmail(email);
-        } else {
-          await _prefs.clearEmail();
-        }
-        if (mounted) context.go('/news');
-      } else if (mounted) {
-        _showMessage(response.error.isNotEmpty ? response.error : 'Login failed');
+      await _auth.login(email, _passwordController.text);
+      if (_remember) {
+        await _prefs.saveEmail(email);
+      } else {
+        await _prefs.clearEmail();
       }
+      if (mounted) context.go('/news');
+    } on FirebaseAuthException catch (e) {
+      if (mounted) _showMessage(_messageFor(e));
     } catch (_) {
-      if (mounted) _showMessage('Network error, please try again');
+      if (mounted) _showMessage('Something went wrong, please try again');
     } finally {
       if (mounted) setState(() => _loading = false);
     }

@@ -3,8 +3,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'token_storage.dart';
 
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
   final TokenStorage _tokens = TokenStorage();
+
+  FirebaseAuth get _auth => FirebaseAuth.instance;
+
+  Future<void> login(String email, String password) async {
+    await _auth.signInWithEmailAndPassword(email: email, password: password);
+  }
 
   Future<void> register(String email, String password) async {
     await _auth.createUserWithEmailAndPassword(
