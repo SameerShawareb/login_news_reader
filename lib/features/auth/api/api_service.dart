@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-
 import '../../../core/config.dart';
 import '../model/login_model.dart';
 

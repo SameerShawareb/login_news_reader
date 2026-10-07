@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../data/news_repository.dart';
 import 'news_state.dart';
 

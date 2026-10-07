@@ -1,7 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-
 import '../data/models/article.dart';
-
 part 'news_state.freezed.dart';
 
 @freezed
