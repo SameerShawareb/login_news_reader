@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "972417777026",
+    "project_id": "loginnewsreader",
+    "storage_bucket": "loginnewsreader.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972417777026:android:0db697da6340d7101e239b",
+        "android_client_info": {
+          "package_name": "com.example.login_news_reader"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAY8fs9oSs2Vy9SzlydAYW1SDIiXtA2vMw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

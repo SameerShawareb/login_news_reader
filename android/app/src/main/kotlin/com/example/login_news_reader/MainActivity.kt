@@ -1,0 +1,5 @@
+package com.example.login_news_reader
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
